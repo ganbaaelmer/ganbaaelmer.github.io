@@ -49,19 +49,14 @@
 
   /* ------------------------------------------------------------------ gallery */
 
+  // Six pictures (the owner, 2026-11-30: "six good ones are enough"), each with a few words.
   var SHOTS = [
-    { id: 'window',  en: 'At the window: is this a real client, or the police?', mn: 'Цонхон дээр: энэ жинхэнэ үйлчлүүлэгч үү, цагдаа уу?' },
-    { id: 'desk',    en: 'The desk: type every line, strike the right seal, hand it over.', mn: 'Ширээ: мөр бүрийг бичиж, зөв тамга дарж, хүлээлгэн өг.' },
-    { id: 'signing', en: 'Trace the registrar’s signature by hand.', mn: 'Бүртгэгчийн гарын үсгийг гараараа дуурай.' },
-    { id: 'patrol',  en: 'A patrol is coming: hide the paper under the newspaper.', mn: 'Эргүүл ирж байна: цаасаа сониноор далдал.' },
-    { id: 'arrest',  en: 'Serve the police, and the sergeant names his price.', mn: 'Цагдаад үйлчилбэл түрүүч үнээ хэлнэ.' },
-    { id: 'control', en: 'A country of papers: no bread, no work, no travel without a stamp.', mn: 'Цаасны улс: тамгагүй бол талх ч, ажил ч, аялал ч үгүй.' },
-    { id: 'kiosk',   en: 'Keys, stamps, newspapers — and false papers under the counter.', mn: 'Түлхүүр, тамга, сонин. Лангууны доор хуурамч бичиг.' },
-    { id: 'ledger',  en: 'The Central Ledger finds every false paper, one town a night.', mn: 'Төв бүртгэл шөнө бүр нэг хотын хуурамч бичгийг илрүүлнэ.' },
-    { id: 'town',    en: 'Twelve towns down one railway line, each with its own street.', mn: 'Нэг төмөр замын дагуу арван хоёр хот, хот бүр өөрийн гудамжтай.' },
-    { id: 'train',   en: 'Every night, the train to the next town.', mn: 'Шөнө бүр галт тэргээр дараагийн хот руу.' },
-    { id: 'plane',   en: 'The last foreign plane leaves from the capital.', mn: 'Гадаадын сүүлчийн онгоц нийслэлээс хөөрнө.' },
-    { id: 'escape',  en: 'When the police come, out by the back door.', mn: 'Цагдаа ирэхэд арын хаалгаар гар.' }
+    { id: 'window-snow', en: 'The view from your kiosk', mn: 'ТҮЦ-ийн цонхноос' },
+    { id: 'ledger',      en: 'The Central Ledger', mn: 'Төв бүртгэл' },
+    { id: 'town',        en: 'Twelve towns, one railway', mn: 'Нэг төмөр зам, арван хоёр хот' },
+    { id: 'train',       en: 'The night train', mn: 'Шөнийн галт тэрэг' },
+    { id: 'escape',      en: 'Out by the back door', mn: 'Арын хаалгаар' },
+    { id: 'plane',       en: 'The last plane out', mn: 'Сүүлчийн онгоц' }
   ];
 
   var gallery = document.getElementById('gallery');
