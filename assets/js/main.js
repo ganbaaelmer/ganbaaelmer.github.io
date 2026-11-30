@@ -51,7 +51,7 @@
 
   // Six pictures (the owner, 2026-11-30: "six good ones are enough"), each with a few words.
   var SHOTS = [
-    { id: 'window-snow', en: 'The view from your kiosk', mn: 'ТҮЦ-ийн цонхноос' },
+    { id: 'window-dusk', en: 'The view from your kiosk', mn: 'ТҮЦ-ийн цонхноос' },
     { id: 'ledger',      en: 'The Central Ledger', mn: 'Төв бүртгэл' },
     { id: 'town',        en: 'Twelve towns, one railway', mn: 'Нэг төмөр зам, арван хоёр хот' },
     { id: 'train',       en: 'The night train', mn: 'Шөнийн галт тэрэг' },
