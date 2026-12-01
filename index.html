@@ -37,7 +37,7 @@
   </script>
 </head>
 <body>
-  <a class="skip" href="#game"><span data-l="en">Skip to the game</span><span data-l="mn">Тоглоом руу шууд очих</span></a>
+  <a class="skip" href="#game"><span data-i18n="skip-to-the-game">Skip to the game</span></a>
 
   <div class="backdrop" aria-hidden="true">
     <div class="backdrop__image"></div>
@@ -53,34 +53,44 @@
       <span class="brand__name">ganbaaelmer <em>studio</em></span>
     </a>
     <nav class="nav__links" aria-label="Sections">
-      <a href="#game"><span data-l="en">Game</span><span data-l="mn">Тоглоом</span></a>
-      <a href="#studio"><span data-l="en">Studio</span><span data-l="mn">Студи</span></a>
-      <a href="#facts"><span data-l="en">Facts</span><span data-l="mn">Мэдээлэл</span></a>
-      <a href="#contact"><span data-l="en">Contact</span><span data-l="mn">Холбоо барих</span></a>
+      <a href="#game"><span data-i18n="game">Game</span></a>
+      <a href="#studio"><span data-i18n="studio">Studio</span></a>
+      <a href="#facts"><span data-i18n="facts">Facts</span></a>
+      <a href="#contact"><span data-i18n="contact">Contact</span></a>
     </nav>
-    <div class="lang" role="group" aria-label="Language / Хэл">
-      <button type="button" data-set-lang="en" aria-pressed="true" lang="en">EN</button>
-      <button type="button" data-set-lang="mn" aria-pressed="false" lang="mn">МН</button>
-    </div>
+    <label class="lang">
+      <svg class="lang__globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg>
+      <select id="lang" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="mn" lang="mn">Монгол</option>
+        <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+        <option value="ru" lang="ru">Русский</option>
+        <option value="es" lang="es">Español</option>
+        <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+        <option value="de" lang="de">Deutsch</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="fr" lang="fr">Français</option>
+        <option value="ko" lang="ko">한국어</option>
+      </select>
+    </label>
   </header>
 
   <main>
     <section class="hero" aria-label="False Papers">
       <div class="hero__text glass reveal">
-        <p class="eyebrow"><span data-l="en">ganbaaelmer studio presents</span><span data-l="mn">ganbaaelmer studio танилцуулж байна</span></p>
+        <p class="eyebrow"><span data-i18n="ganbaaelmer-studio-presents">ganbaaelmer studio presents</span></p>
         <h1>False<br><span class="h1-accent">Papers</span></h1>
         <p class="lead">
-          <span data-l="en">Forge the papers people need to live, in a small street kiosk under a dictatorship. Every client could be the police. Get your family on the last plane out.</span>
-          <span data-l="mn">Дарангуйлагч улсын гудамжны жижиг ТҮЦ-д хүмүүст амьдрахад хэрэгтэй бичиг баримтыг хуурамчаар хий. Үйлчлүүлэгч бүр цагдаа байж болно. Гэр бүлээ сүүлчийн онгоцонд суулга.</span>
+          <span data-i18n="forge-the-papers-people-need-to-live">Forge the papers people need to live, in a small street kiosk under a dictatorship. Every client could be the police. Get your family on the last plane out.</span>
         </p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="#game">
-            <span data-l="en">Discover the game</span><span data-l="mn">Тоглоомтой танилцах</span>
+            <span data-i18n="discover-the-game">Discover the game</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <span class="btn btn--glass" aria-disabled="true">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <span data-l="en">Coming soon to Steam</span><span data-l="mn">Удахгүй Steam-д</span>
+            <span data-i18n="coming-soon-to-steam">Coming soon to Steam</span>
           </span>
         </div>
       </div>
@@ -88,7 +98,7 @@
         <img src="assets/img/hero.jpg" alt="The title of False Papers over the Marshal's square at dusk" width="1600" height="900" fetchpriority="high">
         <figcaption>
           <span class="dot" aria-hidden="true"></span>
-          <span data-l="en">False Papers · in development</span><span data-l="mn">False Papers · хөгжүүлэлтэд</span>
+          <span data-i18n="false-papers-in-development">False Papers · in development</span>
         </figcaption>
       </figure>
     </section>
@@ -99,20 +109,20 @@
           <img src="assets/img/keyart.jpg" alt="A night train crosses snowy country under the moon" width="1600" height="610" loading="lazy">
           <div class="game__title">
             <img class="game__icon" src="assets/img/false-papers-icon.png" alt="" width="192" height="192" loading="lazy">
-            <p class="eyebrow"><span data-l="en">Our first game</span><span data-l="mn">Анхны тоглоом</span></p>
+            <p class="eyebrow"><span data-i18n="our-first-game">Our first game</span></p>
             <h2 class="display" id="game-title">FALSE PAPERS</h2>
-            <p class="tagline"><span data-l="en">Forge the papers. Stay one town ahead. Catch the last plane.</span><span data-l="mn">Бичиг баримт хуурамчаар хий. Нэг хотоор түрүүл. Сүүлчийн онгоцонд суу.</span></p>
+            <p class="tagline"><span data-i18n="forge-the-papers-stay-one-town-ahead">Forge the papers. Stay one town ahead. Catch the last plane.</span></p>
           </div>
         </div>
         <div class="game__body">
           <p class="pitch">
-            <span data-l="en">Stalgrad is a land of stamps and checkpoints. From your kiosk you forge passports, permits and ration cards for the people the state gives none. Each night the Central Ledger checks one more town, so you stay one town ahead, all the way to the last plane out.</span>
-            <span data-l="mn">Сталград бол тамга, шалган нэвтрүүлэх цэгийн орон. ТҮЦ-ээсээ чи төр бичиг өгдөггүй хүмүүст паспорт, зөвшөөрөл, хүнсний карт хуурамчаар хийнэ. Төв бүртгэл шөнө бүр нэг хотыг шалгах тул чи нэг хотоор түрүүлж, сүүлчийн онгоц хүртэл явна.</span>
+            <span data-i18n="stalgrad-is-a-land-of-stamps-and-che">Stalgrad is a land of stamps and checkpoints. From your kiosk you forge passports, permits and ration cards for the people the state gives none. Each night the Central Ledger checks one more town, so you stay one town ahead, all the way to the last plane out.</span>
           </p>
           <ul class="chips" aria-label="At a glance">
-            <li><span data-l="en">Single-player</span><span data-l="mn">Ганц тоглогч</span></li>
+            <li><span data-i18n="single-player">Single-player</span></li>
             <li>Windows PC</li>
-            <li><span data-l="en">10 languages</span><span data-l="mn">10 хэл</span></li>
+            <li><span data-i18n="10-languages">10 languages</span></li>
+            <li><span data-i18n="70-steam-achievements">70 Steam achievements</span></li>
             <li>$4.99</li>
           </ul>
         </div>
@@ -121,59 +131,76 @@
       <div class="features">
         <article class="feature glass reveal">
           <div class="feature__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg></div>
-          <h3><span data-l="en">A forger's desk</span><span data-l="mn">Хуурамч бичгийн ширээ</span></h3>
-          <p><span data-l="en">Type, stamp and sign seven kinds of papers by hand. The rules change at noon.</span><span data-l="mn">Долоон төрлийн бичгийг гараараа бичиж, тамгалж, гарын үсэг зур. Дүрэм үд дунд өөрчлөгдөнө.</span></p>
+          <h3><span data-i18n="a-forger-s-desk">A forger's desk</span></h3>
+          <p><span data-i18n="type-stamp-and-sign-seven-kinds-of-p">Type, stamp and sign seven kinds of papers by hand. The rules change at noon.</span></p>
         </article>
         <article class="feature glass reveal">
           <div class="feature__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8.5 11h5"/></svg></div>
-          <h3><span data-l="en">Who is police?</span><span data-l="mn">Хэн нь цагдаа вэ?</span></h3>
-          <p><span data-l="en">Any client could be an undercover officer. One wrong yes at the window, and you are under arrest.</span><span data-l="mn">Үйлчлүүлэгч бүр далд цагдаа байж болно. Цонхон дээр ганц буруу “тийм” гэвэл чи баривчлагдана.</span></p>
+          <h3><span data-i18n="who-is-police">Who is police?</span></h3>
+          <p><span data-i18n="any-client-could-be-an-undercover-of">Any client could be an undercover officer. One wrong yes at the window, and you are under arrest.</span></p>
         </article>
         <article class="feature glass reveal">
           <div class="feature__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V9l4-3 4 3v11M13 20v-7l3-2 3 2v7"/><path d="M8 12h2M8 16h2"/></svg></div>
-          <h3><span data-l="en">Twelve towns</span><span data-l="mn">Арван хоёр хот</span></h3>
-          <p><span data-l="en">A market town, a harbour, a town under snow, the capital: twelve streets, each with its own light and threat.</span><span data-l="mn">Захын хот, боомт, цастай хот, нийслэл: арван хоёр гудамж, тус бүр өөрийн гэрэл, аюултай.</span></p>
+          <h3><span data-i18n="twelve-towns">Twelve towns</span></h3>
+          <p><span data-i18n="a-market-town-a-harbour-a-town-under">A market town, a harbour, a town under snow, the capital: twelve streets, each with its own light and threat.</span></p>
         </article>
         <article class="feature glass reveal">
           <div class="feature__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 15.5 9 14l8.5-8.5a2.1 2.1 0 0 1 3 3L12 17l-1.5 6.5-3-5.5-5-2.5z"/></svg></div>
-          <h3><span data-l="en">Your family's escape</span><span data-l="mn">Гэр бүлийн зугталт</span></h3>
-          <p><span data-l="en">Your sister, your brother and your father live on papers you made. Buy their seats on the last plane.</span><span data-l="mn">Охин дүү, эрэгтэй дүү, аав чинь чиний хийсэн бичгээр амьдарна. Тэдэнд сүүлчийн онгоцны суудал ав.</span></p>
+          <h3><span data-i18n="your-family-s-escape">Your family's escape</span></h3>
+          <p><span data-i18n="your-sister-your-brother-and-your-fa">Your sister, your brother and your father live on papers you made. Buy their seats on the last plane.</span></p>
         </article>
       </div>
 
+      <div class="pins glass reveal" aria-labelledby="pins-title">
+        <div class="pins__text">
+          <p class="eyebrow"><span data-i18n="steam-achievements">Steam achievements</span></p>
+          <h3 id="pins-title"><span data-i18n="70-achievements-to-collect">70 achievements to collect</span></h3>
+          <p><span data-i18n="each-one-is-drawn-as-an-enamel-pin-o">Each one is drawn as an enamel pin of the era: for every town, every ending and every trick of the trade.</span></p>
+        </div>
+        <ul class="pins__row">
+          <li class="pin"><img src="assets/img/pins/first-paper.png" width="160" height="160" alt="" loading="lazy"><span><span data-i18n="ink-still-wet">Ink Still Wet</span></span></li>
+          <li class="pin"><img src="assets/img/pins/ten-masterworks.png" width="160" height="160" alt="" loading="lazy"><span><span data-i18n="old-master">Old Master</span></span></li>
+          <li class="pin"><img src="assets/img/pins/still-an-inspector.png" width="160" height="160" alt="" loading="lazy"><span><span data-i18n="still-an-inspector">Still an Inspector</span></span></li>
+          <li class="pin"><img src="assets/img/pins/red-scarf.png" width="160" height="160" alt="" loading="lazy"><span><span data-i18n="the-red-scarf">The Red Scarf</span></span></li>
+          <li class="pin"><img src="assets/img/pins/head-of-security.png" width="160" height="160" alt="" loading="lazy"><span><span data-i18n="head-of-security">Head of Security</span></span></li>
+          <li class="pin"><img src="assets/img/pins/town01-main.png" width="160" height="160" alt="" loading="lazy"><span><span data-i18n="first-trust">First Trust</span></span></li>
+          <li class="pin"><img src="assets/img/pins/people-of-the-line.png" width="160" height="160" alt="" loading="lazy"><span><span data-i18n="the-people-of-the-line">The People of the Line</span></span></li>
+          <li class="pin"><img src="assets/img/pins/last-plane.png" width="160" height="160" alt="" loading="lazy"><span><span data-i18n="the-last-plane">The Last Plane</span></span></li>
+        </ul>
+      </div>
+
       <div class="gallery-head reveal">
-        <h2><span data-l="en">From the game</span><span data-l="mn">Тоглоомоос</span></h2>
+        <h2><span data-i18n="from-the-game">From the game</span></h2>
       </div>
       <div class="gallery" id="gallery"><!-- filled from the list in assets/js/main.js --></div>
-      <noscript><p class="small"><span data-l="en">Turn on JavaScript to see the pictures.</span></p></noscript>
+      <noscript><p class="small">Turn on JavaScript to see the pictures.</p></noscript>
     </section>
 
     <section class="section" id="studio" aria-labelledby="studio-title">
       <div class="studio">
         <div class="studio__intro glass reveal">
-          <p class="eyebrow"><span data-l="en">The studio</span><span data-l="mn">Студи</span></p>
-          <h2 id="studio-title"><span data-l="en">One person. One desk. Every detail.</span><span data-l="mn">Нэг хүн. Нэг ширээ. Нарийн бүх зүйл.</span></h2>
+          <p class="eyebrow"><span data-i18n="the-studio">The studio</span></p>
+          <h2 id="studio-title"><span data-i18n="one-person-one-desk-every-detail">One person. One desk. Every detail.</span></h2>
           <p>
-            <span data-l="en">ganbaaelmer studio is a single developer. No publisher and no team: only the time to get the small things right. The weight of a stamp, the light on a cold street, the silence before a patrol looks in. The studio makes the games it would like to play, and sells them at a fair price.</span>
-            <span data-l="mn">ganbaaelmer studio бол ганц хөгжүүлэгч. Хэвлэн нийтлэгч ч, баг ч үгүй: зөвхөн жижиг зүйлсийг зөв болгох цаг бий. Тамганы жин, хүйтэн гудамжны гэрэл, эргүүл цонхоор харахаас өмнөх чимээгүй. Студи өөрөө тоглохыг хүсэх тоглоомоо хийж, шударга үнээр зардаг.</span>
+            <span data-i18n="ganbaaelmer-studio-is-a-single-devel">ganbaaelmer studio is a single developer. No publisher and no team: only the time to get the small things right. The weight of a stamp, the light on a cold street, the silence before a patrol looks in. The studio makes the games it would like to play, and sells them at a fair price.</span>
           </p>
-          <p class="small"><span data-l="en">Made with Unreal® Engine and Blender.</span><span data-l="mn">Unreal® Engine, Blender ашиглан бүтээв.</span></p>
+          <p class="small"><span data-i18n="made-with-unreal-engine-and-blender">Made with Unreal® Engine and Blender.</span></p>
         </div>
         <div class="values">
           <div class="value glass reveal">
             <span class="value__num">01</span>
-            <h3><span data-l="en">Story first</span><span data-l="mn">Түүх нэгдүгээрт</span></h3>
-            <p><span data-l="en">Every rule of the game serves a story about people under pressure.</span><span data-l="mn">Тоглоомын дүрэм бүр дарамт дор амьдарч буй хүмүүсийн түүхэд үйлчилнэ.</span></p>
+            <h3><span data-i18n="story-first">Story first</span></h3>
+            <p><span data-i18n="every-rule-of-the-game-serves-a-stor">Every rule of the game serves a story about people under pressure.</span></p>
           </div>
           <div class="value glass reveal">
             <span class="value__num">02</span>
-            <h3><span data-l="en">Small and polished</span><span data-l="mn">Жижиг, өнгөлсөн</span></h3>
-            <p><span data-l="en">A small scope, worked on until it feels right in the hands.</span><span data-l="mn">Жижиг хүрээтэй, гарт зөв мэдрэгдтэл нь өнгөлсөн.</span></p>
+            <h3><span data-i18n="small-and-polished">Small and polished</span></h3>
+            <p><span data-i18n="a-small-scope-worked-on-until-it-fee">A small scope, worked on until it feels right in the hands.</span></p>
           </div>
           <div class="value glass reveal">
             <span class="value__num">03</span>
-            <h3><span data-l="en">A fair price</span><span data-l="mn">Шударга үнэ</span></h3>
-            <p><span data-l="en">Complete games at a fair price. Nothing in the game is held back for extra payments.</span><span data-l="mn">Бүрэн тоглоом, шударга үнэ. Тоглоомын юу ч нэмэлт төлбөрийн ард нуугдаагүй.</span></p>
+            <h3><span data-i18n="a-fair-price">A fair price</span></h3>
+            <p><span data-i18n="complete-games-at-a-fair-price-nothi">Complete games at a fair price. Nothing in the game is held back for extra payments.</span></p>
           </div>
         </div>
       </div>
@@ -182,19 +209,19 @@
     <section class="section" id="facts" aria-labelledby="facts-title">
       <div class="facts glass reveal">
         <div class="facts__head">
-          <p class="eyebrow"><span data-l="en">For press</span><span data-l="mn">Хэвлэлд</span></p>
-          <h2 id="facts-title"><span data-l="en">Fact sheet</span><span data-l="mn">Товч мэдээлэл</span></h2>
+          <p class="eyebrow"><span data-i18n="for-press">For press</span></p>
+          <h2 id="facts-title"><span data-i18n="fact-sheet">Fact sheet</span></h2>
         </div>
         <dl class="facts__grid">
-          <div><dt><span data-l="en">Developer</span><span data-l="mn">Хөгжүүлэгч</span></dt><dd>ganbaaelmer studio</dd></div>
-          <div><dt><span data-l="en">Team</span><span data-l="mn">Баг</span></dt><dd><span data-l="en">One developer</span><span data-l="mn">Нэг хөгжүүлэгч</span></dd></div>
-          <div><dt><span data-l="en">Game</span><span data-l="mn">Тоглоом</span></dt><dd>False Papers</dd></div>
-          <div><dt><span data-l="en">Genre</span><span data-l="mn">Төрөл</span></dt><dd><span data-l="en">Document-forging sim, story</span><span data-l="mn">Хуурамч бичгийн симулятор, түүх</span></dd></div>
-          <div><dt><span data-l="en">Platform</span><span data-l="mn">Платформ</span></dt><dd>Windows PC (Steam)</dd></div>
-          <div><dt><span data-l="en">Release</span><span data-l="mn">Гарах хугацаа</span></dt><dd><span data-l="en">Coming soon</span><span data-l="mn">Удахгүй</span></dd></div>
-          <div><dt><span data-l="en">Price</span><span data-l="mn">Үнэ</span></dt><dd>$4.99 <span class="muted"><span data-l="en">· Supporter Pack $19.99</span><span data-l="mn">· Дэмжигчийн багц $19.99</span></span></dd></div>
-          <div><dt><span data-l="en">Languages</span><span data-l="mn">Хэл</span></dt><dd><span data-l="en">English, Mongolian, Simplified Chinese, Russian, Spanish, Brazilian Portuguese, German, Japanese, French, Korean</span><span data-l="mn">Англи, монгол, хятад (хялбаршуулсан), орос, испани, португал (Бразил), герман, япон, франц, солонгос</span></dd></div>
-          <div><dt><span data-l="en">Players</span><span data-l="mn">Тоглогч</span></dt><dd><span data-l="en">Single-player</span><span data-l="mn">Ганц тоглогч</span></dd></div>
+          <div><dt><span data-i18n="developer">Developer</span></dt><dd>ganbaaelmer studio</dd></div>
+          <div><dt><span data-i18n="team">Team</span></dt><dd><span data-i18n="one-developer">One developer</span></dd></div>
+          <div><dt><span data-i18n="game-2">Game</span></dt><dd>False Papers</dd></div>
+          <div><dt><span data-i18n="genre">Genre</span></dt><dd><span data-i18n="document-forging-sim-story">Document-forging sim, story</span></dd></div>
+          <div><dt><span data-i18n="platform">Platform</span></dt><dd>Windows PC (Steam)</dd></div>
+          <div><dt><span data-i18n="release">Release</span></dt><dd><span data-i18n="coming-soon">Coming soon</span></dd></div>
+          <div><dt><span data-i18n="price">Price</span></dt><dd>$4.99 <span class="muted"><span data-i18n="supporter-pack-19-99">· Supporter Pack $19.99</span></span></dd></div>
+          <div><dt><span data-i18n="languages">Languages</span></dt><dd><span data-i18n="english-mongolian-simplified-chinese">English, Mongolian, Simplified Chinese, Russian, Spanish, Brazilian Portuguese, German, Japanese, French, Korean</span></dd></div>
+          <div><dt><span data-i18n="players">Players</span></dt><dd><span data-i18n="single-player-2">Single-player</span></dd></div>
         </dl>
       </div>
     </section>
@@ -202,11 +229,11 @@
     <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="contact glass reveal">
         <div>
-          <p class="eyebrow"><span data-l="en">Contact</span><span data-l="mn">Холбоо барих</span></p>
-          <h2 id="contact-title"><span data-l="en">Say hello</span><span data-l="mn">Сайн байна уу</span></h2>
-          <p><span data-l="en">An address for press, business and players will be published here soon. Until then, follow False Papers on Steam as soon as its page opens.</span><span data-l="mn">Хэвлэл, бизнес, тоглогчдод зориулсан хаяг удахгүй энд гарна. Тэр хүртэл Steam хуудас нээгдмэгц False Papers-ийг дагаарай.</span></p>
+          <p class="eyebrow"><span data-i18n="contact-2">Contact</span></p>
+          <h2 id="contact-title"><span data-i18n="say-hello">Say hello</span></h2>
+          <p><span data-i18n="an-address-for-press-business-and-pl">An address for press, business and players will be published here soon. Until then, follow False Papers on Steam as soon as its page opens.</span></p>
         </div>
-        <span class="btn btn--glass" aria-disabled="true"><span data-l="en">Steam page coming soon</span><span data-l="mn">Steam хуудас удахгүй</span></span>
+        <span class="btn btn--glass" aria-disabled="true"><span data-i18n="steam-page-coming-soon">Steam page coming soon</span></span>
       </div>
     </section>
   </main>
@@ -214,16 +241,16 @@
   <footer class="footer">
     <div class="footer__row">
       <p>© 2026 ganbaaelmer studio</p>
-      <p><span data-l="en">False Papers is fiction: its country, symbols and documents are invented.</span><span data-l="mn">False Papers бол зохиомол бүтээл: улс, бэлгэ тэмдэг, бичиг баримт нь зохиомол.</span></p>
+      <p><span data-i18n="false-papers-is-fiction-its-country">False Papers is fiction: its country, symbols and documents are invented.</span></p>
     </div>
     <p class="footer__credits">
-      <span data-l="en">Characters in the pictures are adapted from:</span><span data-l="mn">Зураг дээрх дүрүүдийг дараах бүтээлээс өөрчилж хийсэн:</span>
+      <span data-i18n="characters-in-the-pictures-are-adapt">Characters in the pictures are adapted from:</span>
       Rain, Snow, Ellie, Victoria, Phil, Jay and Rex Rigs (CC) Blender Foundation | <a href="https://studio.blender.org" rel="noopener">studio.blender.org</a>;
       “The OldMan” by <a href="https://sketchfab.com/waveforcestudio" rel="noopener">Waveforce Studio</a>;
       “Stylized Grandma” by <a href="https://sketchfab.com/BartekHere" rel="noopener">BartekHere</a>
-      — <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>, <span data-l="en">modified</span><span data-l="mn">өөрчилсөн</span>;
-      <span data-l="en">and characters by Elegant Mesh 3D (RenderHub).</span><span data-l="mn">мөн Elegant Mesh 3D-ийн (RenderHub) дүрүүд.</span>
-      <span data-l="en">Fonts: Inter and Manrope (SIL Open Font License).</span><span data-l="mn">Фонт: Inter, Manrope (SIL Open Font License).</span>
+      — <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>, <span data-i18n="modified">modified</span>;
+      <span data-i18n="and-characters-by-elegant-mesh-3d-re">and characters by Elegant Mesh 3D (RenderHub).</span>
+      <span data-i18n="fonts-inter-and-manrope-sil-open-fon">Fonts: Inter and Manrope (SIL Open Font License).</span>
     </p>
   </footer>
 

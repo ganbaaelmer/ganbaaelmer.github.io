@@ -7,57 +7,95 @@
 
   /* ------------------------------------------------------------------ language */
 
-  var TITLES = {
-    en: 'ganbaaelmer studio — independent games · False Papers',
-    mn: 'ganbaaelmer studio — бие даасан тоглоомын студи · False Papers'
-  };
+  // Ten languages (the game's own). The page is written in English; another language's words come from
+  // assets/i18n/<code>.json, keyed as the page's elements are (data-i18n). Whatever a dictionary lacks stays English.
+  var LANGS = ['en', 'mn', 'zh-Hans', 'ru', 'es', 'pt-BR', 'de', 'ja', 'fr', 'ko'];
+  var english = [];
+  var keyed = document.querySelectorAll('[data-i18n]');
+  for (var k = 0; k < keyed.length; k++) {
+    english.push([keyed[k], keyed[k].getAttribute('data-i18n'), keyed[k].innerHTML]);
+  }
+  var titleEnglish = document.title;
+  var words = {};
+  var picker = document.getElementById('lang');
+
+  function say(key, fallback) {
+    return Object.prototype.hasOwnProperty.call(words, key) ? words[key] : fallback;
+  }
 
   function storedLanguage() {
     try { return window.localStorage.getItem('lang'); } catch (e) { return null; }
   }
 
-  function setLanguage(lang, remember) {
-    if (lang !== 'en' && lang !== 'mn') { lang = 'en'; }
-    root.setAttribute('data-lang', lang);
+  function apply(lang) {
     root.setAttribute('lang', lang);
-    document.title = TITLES[lang];
-    var buttons = document.querySelectorAll('[data-set-lang]');
-    for (var i = 0; i < buttons.length; i++) {
-      buttons[i].setAttribute('aria-pressed', buttons[i].getAttribute('data-set-lang') === lang ? 'true' : 'false');
+    root.setAttribute('data-lang', lang);
+    for (var i = 0; i < english.length; i++) {
+      english[i][0].innerHTML = say(english[i][1], english[i][2]);
     }
-    if (remember) {
-      try { window.localStorage.setItem('lang', lang); } catch (e) { /* a private window: the choice lasts for this visit */ }
-    }
+    document.title = say('doc-title', titleEnglish);
+    if (picker) { picker.value = lang; }
+    captionShots();
     var open = document.getElementById('lightbox');
     if (open && !open.hidden) { showShot(current); }
   }
 
-  // ?lang=mn in the address opens the page in Mongolian (a link to share); otherwise the visitor's last choice, then the browser's.
-  var asked = null;
-  try { asked = new URLSearchParams(window.location.search).get('lang'); } catch (e) { asked = null; }
-  var first = (asked === 'mn' || asked === 'en') ? asked : storedLanguage();
-  if (!first) {
-    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
-    first = /^mn\b/i.test(nav) ? 'mn' : 'en';
+  function setLanguage(lang, remember) {
+    if (LANGS.indexOf(lang) < 0) { lang = 'en'; }
+    if (remember) {
+      try { window.localStorage.setItem('lang', lang); } catch (e) { /* a private window: the choice lasts for this visit */ }
+    }
+    if (lang === 'en') {
+      words = {};
+      apply('en');
+      return;
+    }
+    fetch('assets/i18n/' + lang + '.json')
+      .then(function (answer) { return answer.ok ? answer.json() : {}; })
+      .then(function (found) { words = found || {}; apply(lang); })
+      .catch(function () { words = {}; apply('en'); });
   }
-  setLanguage(first, false);
 
-  document.addEventListener('click', function (event) {
-    var button = event.target.closest && event.target.closest('[data-set-lang]');
-    if (button) { setLanguage(button.getAttribute('data-set-lang'), true); }
-  });
+  // The browser's language, as one of the ten: zh is Simplified Chinese, pt is Brazilian Portuguese.
+  function fromBrowser() {
+    var wanted = navigator.languages || [navigator.language || 'en'];
+    for (var i = 0; i < wanted.length; i++) {
+      var code = String(wanted[i] || '').toLowerCase();
+      if (/^zh/.test(code)) { return 'zh-Hans'; }
+      if (/^pt/.test(code)) { return 'pt-BR'; }
+      var two = code.slice(0, 2);
+      for (var j = 0; j < LANGS.length; j++) {
+        if (LANGS[j] === two) { return two; }
+      }
+    }
+    return 'en';
+  }
 
   /* ------------------------------------------------------------------ gallery */
 
-  // Six pictures (the owner, 2026-11-30: "six good ones are enough"), each with a few words.
+  // Six pictures (the owner, 2026-11-30: "six good ones are enough"), each with a few words (shot-<id> in the dictionaries).
   var SHOTS = [
-    { id: 'window-dusk', en: 'The view from your kiosk', mn: 'ТҮЦ-ийн цонхноос' },
-    { id: 'ledger',      en: 'The Central Ledger', mn: 'Төв бүртгэл' },
-    { id: 'town',        en: 'Twelve towns, one railway', mn: 'Нэг төмөр зам, арван хоёр хот' },
-    { id: 'train',       en: 'The night train', mn: 'Шөнийн галт тэрэг' },
-    { id: 'escape',      en: 'Out by the back door', mn: 'Арын хаалгаар' },
-    { id: 'plane',       en: 'The last plane out', mn: 'Сүүлчийн онгоц' }
+    { id: 'window-dusk', en: 'The view from your kiosk' },
+    { id: 'ledger',      en: 'The Central Ledger' },
+    { id: 'town',        en: 'Twelve towns, one railway' },
+    { id: 'train',       en: 'The night train' },
+    { id: 'escape',      en: 'Out by the back door' },
+    { id: 'plane',       en: 'The last plane out' }
   ];
+
+  function captionOf(shot) {
+    return say('shot-' + shot.id, shot.en);
+  }
+
+  function captionShots() {
+    var captions = document.querySelectorAll('.shot');
+    for (var i = 0; i < captions.length && i < SHOTS.length; i++) {
+      var words = captions[i].querySelector('.shot__caption');
+      var img = captions[i].querySelector('img');
+      if (words) { words.textContent = captionOf(SHOTS[i]); }
+      if (img) { img.alt = captionOf(SHOTS[i]); }
+    }
+  }
 
   var gallery = document.getElementById('gallery');
   if (gallery) {
@@ -81,12 +119,7 @@
 
       var caption = document.createElement('span');
       caption.className = 'shot__caption';
-      ['en', 'mn'].forEach(function (lang) {
-        var words = document.createElement('span');
-        words.setAttribute('data-l', lang);
-        words.textContent = shot[lang];
-        caption.appendChild(words);
-      });
+      caption.textContent = shot.en;
       button.appendChild(caption);
       gallery.appendChild(button);
     });
@@ -108,10 +141,9 @@
   function showShot(index) {
     current = (index + SHOTS.length) % SHOTS.length;
     var shot = SHOTS[current];
-    var lang = root.getAttribute('data-lang') === 'mn' ? 'mn' : 'en';
     boxImg.src = 'assets/img/shots/' + shot.id + '.jpg';
-    boxImg.alt = shot[lang];
-    boxCaption.textContent = shot[lang] + '  ·  ' + (current + 1) + ' / ' + SHOTS.length;
+    boxImg.alt = captionOf(shot);
+    boxCaption.textContent = captionOf(shot) + '  ·  ' + (current + 1) + ' / ' + SHOTS.length;
   }
 
   function openShot(index, from) {
@@ -158,6 +190,15 @@
       if (Math.abs(dx) > 50) { showShot(current + (dx < 0 ? 1 : -1)); }
       touchX = null;
     });
+  }
+
+  /* ------------------------------------------------------------------ the first language */
+
+  var asked = null;
+  try { asked = new URLSearchParams(window.location.search).get('lang'); } catch (e) { asked = null; }
+  setLanguage(LANGS.indexOf(asked) >= 0 ? asked : (storedLanguage() || fromBrowser()), false);
+  if (picker) {
+    picker.addEventListener('change', function () { setLanguage(picker.value, true); });
   }
 
   /* ------------------------------------------------------------------ panels appear as they come into view */
